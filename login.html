@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — Impera Apparals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#f2efe8; --ink-soft:#b7b3a9; --canvas:#0c0c0c; --canvas-dim:#1c1c1a;
+    --paper:#131311; --denim:#3a3833; --denim-soft:#4d4a43; --gold:#cbb98a;
+    --marker:#c9c6bd; --line:rgba(242,239,232,0.16); --radius:2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--canvas);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;}
+  h1,h2,.disp{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;line-height:1.1;}
+  a{color:inherit;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.02em;color:var(--gold);}
+
+  header.site{border-bottom:1px solid var(--line);background:rgba(12,12,12,0.92);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1180px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;text-decoration:none;}
+  .brand .mark{width:26px;height:26px;flex:none;}
+  .backlink{font-size:14px;font-weight:500;text-decoration:none;}
+
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:60px 20px;}
+
+  .auth-frame{width:100%;max-width:420px;border:1px solid var(--line);background:var(--paper);}
+  .auth-head{background:var(--ink);color:var(--canvas);padding:16px 26px;display:flex;justify-content:space-between;align-items:center;}
+  .auth-head span{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);}
+  .auth-head h1{font-size:19px;}
+  .auth-body{padding:30px 26px 28px;}
+  .auth-body > p{font-size:14px;color:var(--ink-soft);margin-bottom:22px;}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-family:'IBM Plex Mono',monospace;color:var(--ink-soft);margin-bottom:6px;}
+  .field input{width:100%;padding:11px 12px;border:1px solid var(--ink);border-radius:var(--radius);background:var(--paper);font-family:'IBM Plex Sans',sans-serif;font-size:14.5px;color:var(--ink);}
+  .field input:focus{outline:2px solid var(--gold);outline-offset:1px;}
+
+  .row-between{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:4px 0 22px;}
+  .row-between label{display:flex;align-items:center;gap:7px;color:var(--ink-soft);cursor:pointer;}
+  .row-between a{color:var(--gold);text-decoration:underline;text-underline-offset:2px;}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 22px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;border:1.5px solid var(--ink);border-radius:var(--radius);cursor:pointer;background:var(--ink);color:var(--canvas);transition:background .18s ease;}
+  .btn:hover{background:var(--denim-soft);border-color:var(--denim-soft);}
+  .btn:active{transform:translateY(1px);}
+
+  .divider{display:flex;align-items:center;gap:12px;margin:22px 0;font-size:12px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  .switch-line{text-align:center;font-size:14px;color:var(--ink-soft);}
+  .switch-line a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--marker);}
+
+  .form-msg{margin-top:16px;font-size:13.5px;padding:12px 14px;border:1px solid var(--gold);background:#1f1c12;display:none;}
+  .form-msg.show{display:block;}
+  .error-msg{margin-top:16px;font-size:13.5px;padding:12px 14px;border:1px solid var(--marker);background:#241514;display:none;}
+  .error-msg.show{display:block;}
+
+  footer{border-top:1px solid var(--line);padding:22px 0;}
+  .foot-row{display:flex;justify-content:center;font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.jpg" alt="Impera Apparals" class="mark" style="width:26px;height:26px;object-fit:cover;border-radius:2px;">
+      Impera Apparals
+    </a>
+    <a href="index.html" class="backlink">← Back to site</a>
+  </nav>
+</header>
+
+<main>
+  <div class="auth-frame">
+    <div class="auth-head">
+      <h1>Buyer Login</h1>
+      <span>ACCESS — REF. WW-ACCT</span>
+    </div>
+    <div class="auth-body">
+      <p>Log in to track quotes, sample approvals, and active production orders.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required minlength="6">
+        </div>
+
+        <div class="row-between">
+          <label><input type="checkbox" id="remember"> Keep me logged in</label>
+          <a href="#" id="forgotLink">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn">Log In</button>
+
+        <div class="form-msg" id="formMsg">Signed in successfully. Redirecting to your account overview…</div>
+        <div class="error-msg" id="errorMsg">Enter a valid email and a password of at least 6 characters.</div>
+      </form>
+
+      <div class="divider">OR</div>
+      <p class="switch-line">New buyer? <a href="signup.html">Create an account</a></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">Impera Apparals — Factory-direct production for garment sellers.</div>
+</footer>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email');
+    var password = document.getElementById('password');
+    var msg = document.getElementById('formMsg');
+    var err = document.getElementById('errorMsg');
+    msg.classList.remove('show');
+    err.classList.remove('show');
+    if(email.checkValidity() && password.checkValidity()){
+      msg.classList.add('show');
+    } else {
+      err.classList.add('show');
+    }
+  });
+  document.getElementById('forgotLink').addEventListener('click', function(e){
+    e.preventDefault();
+    alert('Password reset would be sent to the email address entered above. Wire this up to your auth provider to make it functional.');
+  });
+</script>
+
+</body>
+</html>
