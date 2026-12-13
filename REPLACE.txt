@@ -1,0 +1,1 @@
+Replace index.html, index.css and scroll.js in your website folder. Keep your existing logo.jpg and inquiry-checklist.txt (both included here). Remove the old production.svg if present. Open index.html to preview; no install or build required. Do not upload this instruction file.
